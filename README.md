@@ -1,21 +1,38 @@
 # Memorie — the app's website
 
-The site for the Memorie iOS app, published with GitHub Pages at
-<https://srinidhi1222.github.io/memorie-privacy/>.
+The site for the Memorie iOS app, published at <https://www.sibutility.com>.
 
 This repository is public because the App Store requires the privacy policy and
 the support page to be reachable at public URLs. It holds the site and nothing
 else — the app's source is not here.
 
-    index.html          the app's home page          /memorie-privacy/
-    privacy.html        the privacy policy           /memorie-privacy/privacy.html
-    support.html        support and common questions /memorie-privacy/support.html
+    index.html          the app's home page          /
+    privacy.html        the privacy policy           /privacy
+    support.html        support and common questions /support
     assets/site.css     every style on the site
     assets/shots/       App Store screenshots, resized for the web
+    _headers            response headers, read by Cloudflare Pages
     .nojekyll           serve the files as they are, no Jekyll build
 
-Plain HTML and one stylesheet. There is no build step: edit a file and push, and
-GitHub Pages serves it within a minute or two.
+Cloudflare Pages serves .html files without the extension and 308-redirects
+the long form, so /privacy.html lands on /privacy. The links in the pages keep
+the .html so the same files still work on GitHub Pages; the canonical tags
+point at the short form, which is what visitors actually get.
+
+Plain HTML and one stylesheet, no build step.
+
+## Deploying
+
+    npx wrangler pages deploy . --project-name=memorie --branch=main
+
+Cloudflare account `Reddysrinidhi70@gmail.com's Account`, project `memorie`,
+which also answers at <https://memorie-1da.pages.dev>. Deployment is a direct
+upload from this folder rather than a push-to-deploy hook, so a commit does not
+publish anything on its own — run the command.
+
+GitHub Pages still serves the same files at
+<https://srinidhi1222.github.io/memorie-privacy/>, deliberately, until the URLs
+registered with Apple have moved.
 
 ## Things to know before editing
 
@@ -33,7 +50,13 @@ GitHub Pages serves it within a minute or two.
 
 ## URLs registered with Apple
 
-App Store Connect holds a Support URL and a Privacy Policy URL. The support one
-has always been `/support.html` and has not moved. The privacy policy used to be
-served at the root; it is now at `/privacy.html`, so the Privacy Policy URL in
-App Store Connect needs to point there.
+App Store Connect holds a Support URL and a Privacy Policy URL, and the app
+itself carries both in `Models/AppLinks.swift`. All four still point at the
+github.io addresses, where the policy used to sit at the root. They should
+become:
+
+    Privacy Policy URL   https://www.sibutility.com/privacy
+    Support URL          https://www.sibutility.com/support
+
+Both can be changed in App Store Connect without a new build. The two in the
+app need a release.

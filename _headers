@@ -5,6 +5,10 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
 
-# Screenshots change only when an app's listing does.
+# deploy.sh stamps every reference to these with a content hash, so a changed
+# file is a changed URL and no browser can hold an old one. A day rather than a
+# year only so that a stamping failure corrects itself instead of persisting.
+/assets/*
+  Cache-Control: public, max-age=86400
 /memorie/shots/*
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=86400

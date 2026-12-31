@@ -12,6 +12,7 @@ Plain HTML and one stylesheet, no build step.
     assets/site.css         every style on the site
     _headers                response headers
     _redirects              the old root-level policy and support URLs
+    deploy.sh               stamp the assets and publish
     .nojekyll               serve the files as they are, no Jekyll build
 
 The repository is still called `memorie-privacy`, from when it held two
@@ -32,11 +33,18 @@ worse with each one.
 
 ## Deploying
 
-    npx wrangler pages deploy . --project-name=memorie --branch=main
+    ./deploy.sh
 
 Cloudflare account `Reddysrinidhi70@gmail.com's Account`, project `memorie`,
 which also answers at <https://memorie-1da.pages.dev>. A direct upload, not a
-push-to-deploy hook, so a commit publishes nothing on its own — run the command.
+push-to-deploy hook, so a commit publishes nothing on its own — run the script.
+
+**Deploy with the script, not with `wrangler pages deploy .`**, which skips the
+only step that isn't a copy. The script stamps every stylesheet and screenshot
+reference with a hash of that file's contents, so a changed file is a changed
+URL. Without it the HTML revalidates on every request while the assets do not,
+and a visitor gets today's markup styled by yesterday's CSS — which is exactly
+what happened the first time the screenshot grid shipped.
 
 GitHub Pages still serves these files at
 <https://srinidhi1222.github.io/memorie-privacy/>, deliberately, until the URLs

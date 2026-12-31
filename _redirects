@@ -1,0 +1,7 @@
+# The policy and support pages lived at the root before the site grew a company
+# shell. Anything already written down — App Store Connect, an old build, a link
+# in someone's email — keeps working.
+/privacy        /memorie/privacy    301
+/support        /memorie/support    301
+/privacy.html   /memorie/privacy    301
+/support.html   /memorie/support    301

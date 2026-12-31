@@ -196,8 +196,12 @@ section + section { border-top: 1px solid var(--rule); }
 
 .shots {
   display: grid; gap: 1.5rem 1.25rem;
-  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 760px;
   margin-top: 2.5rem;
+}
+@media (max-width: 560px) {
+  .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .shot figcaption {
   font-family: ui-sans-serif, -apple-system, sans-serif;
@@ -350,6 +354,26 @@ section[id], h2[id], h3[id] { scroll-margin-top: 116px; }
 .product-card p { color: var(--ink-muted); margin: 0 0 1rem; }
 .product-card .cta { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.4rem; }
 .product-card .shot { justify-self: center; max-width: 230px; margin: 0; }
+
+/* Six phones, three to a row. Two to a row on a small phone, where three
+   would be 100px wide and nobody could read them. */
+.shots-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6rem 1.3rem;
+  max-width: 740px;
+  margin: 0;
+}
+@media (max-width: 560px) {
+  .shots-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 1rem; }
+}
+.shots-grid figure { margin: 0; }
+.shots-grid figcaption {
+  font-family: ui-sans-serif, -apple-system, sans-serif;
+  font-size: 0.82rem; line-height: 1.4; color: var(--ink-muted);
+  margin-top: 0.7rem;
+}
+.shots-grid figcaption b { color: var(--ink); font-weight: 600; display: block; }
 
 .points { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45rem; }
 .points li {
